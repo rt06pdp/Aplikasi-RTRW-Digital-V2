@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Aplikasi RT/RW Digital V2</title>
+
+  <link rel="icon"
+        href="https://www.google.com/s2/favicons?domain=github.com">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f5f7fa;
+      font-family: Arial, sans-serif;
+    }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      background: #ffffff;
+      color: #333;
+    }
+
+    .loader {
+      width: 45px;
+      height: 45px;
+
+      border: 4px solid #ddd;
+      border-top: 4px solid #2563eb;
+
+      border-radius: 50%;
+
+      animation: spin 1s linear infinite;
+
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loading">
+    <div class="loader"></div>
+    <div>Membuka aplikasi RT/RW Digital V2</div>
+  </div>
+
+  <iframe
+    id="app"
+    src="https://script.google.com/macros/s/AKfycbyj6leTGzf_UU-C_XkJjtU8hGkIvga7xjmAO9ymH-1C0rEGwmpkWiGsNBrYnQEnw7W3dg/exec"
+    allow="clipboard-read; clipboard-write; microphone; camera">
+  </iframe>
+
+  <script>
+    const iframe = document.getElementById("app");
+    const loading = document.getElementById("loading");
+
+    iframe.onload = function () {
+      loading.style.display = "none";
+      iframe.style.display = "block";
+    };
+  </script>
+
+</body>
+</html>
